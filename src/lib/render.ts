@@ -43,7 +43,7 @@ export const WIDTH = 390;
 export const HEIGHT = 844;
 export const SCALE = 3;
 
-const FONT = `-apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
+const FONT = `"Studio Footed One", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif`;
 
 const C = {
   bg: "#05080d",

@@ -98,7 +98,17 @@ export default function Generator() {
   }, []);
 
   useEffect(() => {
-    if (canvasRef.current) renderMockup(canvasRef.current, data);
+    let cancelled = false;
+    const draw = () => {
+      if (!cancelled && canvasRef.current) renderMockup(canvasRef.current, data);
+    };
+    // Canvas exports pixels, so resolve the numeral font before drawing them.
+    Promise.all(
+      [400, 500, 700].map((weight) =>
+        document.fonts.load(`${weight} 16px "Studio Footed One"`, "1"),
+      ),
+    ).then(draw, draw);
+    return () => { cancelled = true; };
   }, [data]);
 
   function download() {
