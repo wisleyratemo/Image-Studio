@@ -377,7 +377,7 @@ function drawRows(ctx: CanvasRenderingContext2D, d: MockupData) {
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     ctx.fillStyle = C.text;
-    ctx.font = font(16, 400);
+    ctx.font = font(14, 500);
     ctx.fillText(row.label, 22, y);
     if (row.info) {
       drawInfoIcon(ctx, 22 + ctx.measureText(row.label).width + 10, y);
